@@ -1,11 +1,11 @@
 name: flex_grid_layout
 description: "Responsive grid that automatically adjusts its items based on available width."
-version: 1.0.0
+version: 1.1.0
 homepage: https://github.com/JhonaCodes/flex_grid_layout
 
 environment:
-  sdk: ^3.6.2
-  flutter: ">=1.17.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -14,7 +14,8 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  material_ui: ^1.12.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

@@ -25,7 +25,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  flex_grid_layout: ^1.0.0
+  flex_grid_layout: ^1.1.0
 ```
 
 ## Usage

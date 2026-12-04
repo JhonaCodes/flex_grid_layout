@@ -1,18 +1,13 @@
 import 'package:flex_grid_layout/flex_grid_layout.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('FlexGridLayout Widget Tests', () {
-    testWidgets('renders with empty children list',
-        (WidgetTester tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: FlexGridLayout(
-            children: [],
-          ),
-        ),
-      );
+    testWidgets('renders with empty children list', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(MaterialApp(home: FlexGridLayout(children: [])));
 
       expect(find.byType(FlexGridLayout), findsOneWidget);
       expect(find.byType(SingleChildScrollView), findsOneWidget);
@@ -25,11 +20,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: FlexGridLayout(
-            children: testItems,
-          ),
-        ),
+        MaterialApp(home: FlexGridLayout(children: testItems)),
       );
 
       for (var i = 0; i < testItems.length; i++) {
@@ -37,8 +28,9 @@ void main() {
       }
     });
 
-    testWidgets('respects minItemWidth constraint',
-        (WidgetTester tester) async {
+    testWidgets('respects minItemWidth constraint', (
+      WidgetTester tester,
+    ) async {
       const minItemWidth = 200.0;
       final testItems = List.generate(
         4,
@@ -65,8 +57,9 @@ void main() {
       expect(firstRowItems, findsOneWidget);
     });
 
-    testWidgets('applies correct spacing between items',
-        (WidgetTester tester) async {
+    testWidgets('applies correct spacing between items', (
+      WidgetTester tester,
+    ) async {
       const spacing = 16.0;
       final testItems = List.generate(
         2,
@@ -107,14 +100,20 @@ void main() {
       final secondItemRect = tester.getRect(secondItemFinder);
 
       // Verificar que los elementos están en la misma fila
-      expect(firstItemRect.top, equals(secondItemRect.top),
-          reason: 'Los elementos deberían estar en la misma fila');
+      expect(
+        firstItemRect.top,
+        equals(secondItemRect.top),
+        reason: 'Los elementos deberían estar en la misma fila',
+      );
 
       // Verificar el espaciado horizontal entre elementos
       final actualSpacing = secondItemRect.left - firstItemRect.right;
-      expect(actualSpacing, equals(spacing),
-          reason:
-              'El espaciado entre elementos debería ser $spacing, pero es $actualSpacing');
+      expect(
+        actualSpacing,
+        equals(spacing),
+        reason:
+            'El espaciado entre elementos debería ser $spacing, pero es $actualSpacing',
+      );
     });
 
     testWidgets('handles window resize', (WidgetTester tester) async {
@@ -128,10 +127,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: FlexGridLayout(
-              minItemWidth: 300,
-              children: testItems,
-            ),
+            body: FlexGridLayout(minItemWidth: 300, children: testItems),
           ),
         ),
       );
@@ -153,22 +149,21 @@ void main() {
         of: find.byType(Row).first,
         matching: find.byType(Container),
       );
-      final finalItemsInFirstRow =
-          tester.widgetList(firstRowFinderAfterResize).length;
+      final finalItemsInFirstRow = tester
+          .widgetList(firstRowFinderAfterResize)
+          .length;
 
       // After resizing to a narrower width, we should have fewer items in the first row
       expect(finalItemsInFirstRow, lessThan(initialItemsInFirstRow));
     });
 
-    testWidgets('applies custom runSpacing between rows',
-        (WidgetTester tester) async {
+    testWidgets('applies custom runSpacing between rows', (
+      WidgetTester tester,
+    ) async {
       const runSpacing = 24.0;
       final testItems = List.generate(
         4,
-        (index) => Container(
-          key: Key('item_$index'),
-          height: 100,
-        ),
+        (index) => Container(key: Key('item_$index'), height: 100),
       );
 
       await tester.pumpWidget(
@@ -190,8 +185,9 @@ void main() {
       expect(secondRowItem.top - firstRowItem.bottom, runSpacing);
     });
 
-    testWidgets('respects maxItemsPerRow constraint',
-        (WidgetTester tester) async {
+    testWidgets('respects maxItemsPerRow constraint', (
+      WidgetTester tester,
+    ) async {
       const maxItems = 2;
       final testItems = List.generate(
         6,
@@ -229,13 +225,17 @@ void main() {
       final itemsInFirstRow = firstRow.children.length;
 
       // Verify that the number of items in the first row equals maxItems
-      expect(itemsInFirstRow, equals(maxItems),
-          reason:
-              'First row should contain exactly $maxItems items due to maxItemsPerRow constraint');
+      expect(
+        itemsInFirstRow,
+        equals(maxItems),
+        reason:
+            'First row should contain exactly $maxItems items due to maxItemsPerRow constraint',
+      );
     });
 
-    testWidgets('applies minItemHeight when specified',
-        (WidgetTester tester) async {
+    testWidgets('applies minItemHeight when specified', (
+      WidgetTester tester,
+    ) async {
       const minHeight = 150.0;
       final testItems = List.generate(
         2,
@@ -244,10 +244,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          home: FlexGridLayout(
-            minItemHeight: minHeight,
-            children: testItems,
-          ),
+          home: FlexGridLayout(minItemHeight: minHeight, children: testItems),
         ),
       );
 
